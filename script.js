@@ -1,137 +1,138 @@
 
 
-// const names = ['Анна', 'Борис', 'Виктор', 'Дарья']
+
 //
-// names.forEach((name, num) => {
-//     console.log(`Участник №${num + 1}: ${name}`)
-// })   --- 1.1
-
-
-
-
-// const nums = [10, 25, 30, 45]
+// const array = [1,2,2,3,4,4,5]
 //
-// nums.forEach(num => {
-//     if (num % 2 === 0) {
-//         console.log(num)
+//
+// function getUnique(arr) {
+//     const set = new Set([...array])
+//
+//     return set
+// }
+//
+// console.log(getUnique(array)) 1
+
+
+
+
+// const words = ['js', 'html', 'js', 'css', 'js', 'html']
+//
+//
+// function countWords(words) {
+// const formattedWords = new Map()
+//
+//     for (let word of words) {
+//         if (formattedWords.has(word)) {
+//             formattedWords.set(word, formattedWords.get(word) + 1)
+//         } else {
+//             formattedWords.set(word, 1)
+//         }
 //     }
-// }) --- 1.2
-
-
-
-
-// const nums = [100, 250, 500, 1200]
 //
 //
-// console.log(nums.map((num) => {
-//     return `${num - (num * 10 / 100 )}₽`.toString()
-// })) 2.1
+//     return formattedWords
+// }
+//
+// console.log(countWords(words)) 2
+
+
+
+
+
+
+
+// const array = [1,2,3,1]
+//
+// function  hasDuplicates(arr) {
+//     const set = new Set(arr)
+//
+//     if (set.size === arr.length) {
+//         return false
+//     } else {
+//         return true
+//     }
+// }
+//
+//
+// console.log(hasDuplicates(array)) 3
+
+
+
+
+
+// const arr1 = [1,1,2,3,4,4,5]
+// const arr2 = [1,2,2,8,9,4,4]
+//
+// const arrFormatted1 = [...new Set(arr1)]
+// const arrFormatted2 = [...new Set(arr2)]
+//
+//
+// function getIntersection(arrFormatted1, arrFormatted2) {
+//
+//     const numList = arrFormatted1.filter((num) => arrFormatted2.includes(num))
+//
+//     return numList
+// }
+//
+// console.log(getIntersection(arrFormatted1, arrFormatted2))  4
 
 
 
 
 // const users = [
-//     { id: 1, firstName: 'Иван', lastName: 'Иванов', age: 25 },
-//     { id: 2, firstName: 'Елена', lastName: 'Смирнова', age: 30 },
-//     { id: 3, firstName: 'Алексей', lastName: 'Попов', age: 19 }
-// ]
-//
-// console.log(users.map(user => `id: ${user.id}, fullName: ${user.firstName} ${user.lastName}`)) --- 2.2
-
-
-
-
-
-// const animals = ['кот', 'собака', 'слон', 'жираф', 'тигр', 'бегемот']
+//     { name: 'Аня', role: 'admin' },
+//     { name: 'Борис', role: 'user' },
+//     { name: 'Вика', role: 'admin' }
+// ];
 //
 //
-// console.log(animals.filter(animal => animal.length <= 4)) --- 3.1
-
-
-
-
-
-// const products = [
-//     { name: 'Ноутбук', price: 75000, inStock: true },
-//     { name: 'Мышь', price: 1500, inStock: false },
-//     { name: 'Клавиатура', price: 4500, inStock: true },
-//     { name: 'Монитор', price: 22000, inStock: false }
-// ]
+// function groupByRole(users) {
+//
+//     const groups = new Map([])
+//
+//     users.reduce((arr, user) => {
+//         if (!arr.has(user.role)) {
+//             arr.set(user.role, [])
+//         }
+//
+//         arr.get(user.role).push(user.name)
+//
+//         return arr
+//     }, groups)
+//
+//     return groups;
+// }
 //
 //
-// console.log(products.filter(product => product.inStock && product.price < 50000)) 3.2
+// console.log(groupByRole(users))  5
 
 
 
 
 
-// const students = [
-//     { name: 'Ольга', grade: 92 },
-//     { name: 'Максим', grade: 74 },
-//     { name: 'Светлана', grade: 88 },
-//     { name: 'Дмитрий', grade: 65 },
-//     { name: 'Наталья', grade: 95 }
-// ]
-//
-//
-// const grades = students.filter(student => student.grade >= 85 )
-//
-//
-// const result = grades.reduce((total, grade) => {
-//     return total + grade.grade
-// }, 0)
-//
-// console.log(result / grades.length) --- 5.1
 
-
-
-
-
-// const accounts = [
-//     { login: 'user1', email: 'User1@Mail.ru', isActive: true },
-//     { login: 'user2', email: 'USER2@mail.ru', isActive: false },
-//     { login: 'user3', email: 'User3@Yandex.ru', isActive: true }
-// ]
+// const map = new Map([['a', 1], ['b', 2], ['c', 1]])
 //
 //
 //
-// const emailActive = accounts.reduce((email, user) => {
+// function  invertMap(map) {
 //
-//     if (user.isActive) {
-//         email.push(user.email.toLowerCase())
-//     }
+//     const formattedMap = new Map([])
 //
-//     return email
-// }, [])
 //
-// console.log(emailActive) --- 5.2
+//     map.forEach((val, key) => {
+//        if (!formattedMap.has(val)){
+//            formattedMap.set(val, [key])
+//
+//        } else {
+//            formattedMap.get(val).push(key)
+//        }
+//     })
+//
+//
+//     return formattedMap
+// }
+//
+// console.log(invertMap(map)); last
 
-
-
-
-
-
-
-const transactions = [
-    { id: 1, category: 'Еда', amount: 500 },
-    { id: 2, category: 'Транспорт', amount: 150 },
-    { id: 3, category: 'Еда', amount: 1200 },
-    { id: 4, category: 'Развлечения', amount: 2000 },
-    { id: 5, category: 'Транспорт', amount: 300 }
-]
-
-
-
-const result = transactions.reduce((acc, transaction) => {
-    if (!acc[transaction.category]) {
-        acc[transaction.category] = []
-    }
-
-    acc[transaction.category].push(transaction)
-
-    return acc;
-}, {})
-
-
-
-console.log(result)
